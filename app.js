@@ -6,6 +6,7 @@ let returnCard = null;
 let returnState = null;
 let modalDepth = 0;
 let closeRequested = false;
+let titleObserver = null;
 
 document.querySelectorAll('[data-case]').forEach(card => {
   card.href = `#case/${card.dataset.case}`;
@@ -48,6 +49,7 @@ function appendCopy(section, text) {
 }
 
 function renderCase(id, pageIndex = 0) {
+  titleObserver?.disconnect();
   const project = projects[id];
   const index = projectOrder.indexOf(id);
   if (!returnState?.fromCard) returnCard = document.querySelector(`[data-case="${id}"]`);
@@ -61,6 +63,7 @@ function renderCase(id, pageIndex = 0) {
   top.append(close);
   shell.append(top);
   const article = element('article', 'case-article');
+  const scroll = element('div', 'modal-scroll');
   const header = element('header', 'case-header');
   const logo = element('img', 'case-logo');
   Object.assign(logo, { src: `assets/figma/${project.logo}`, alt: '', width: project.logoWidth, height: project.logoHeight });
@@ -97,11 +100,22 @@ function renderCase(id, pageIndex = 0) {
   chapter.append(body);
   const gallery = element('div', 'case-gallery');
   const imageLink = element('a', 'case-media-link');
+  if (page.readingWidth) imageLink.style.maxWidth = `${page.readingWidth / 2}px`;
   Object.assign(imageLink, { href: page.image, target: '_blank', rel: 'noreferrer' });
   imageLink.setAttribute('aria-label', 'Открыть изображение в полном размере в новой вкладке');
   const img = element('img', 'project-screen');
   Object.assign(img, { src: page.readingImage || page.image, alt: page.alt, width: page.readingWidth || 960, height: page.readingHeight || 1080, loading: chapterIndex > 0 ? 'lazy' : 'eager', decoding: 'async' });
-  imageLink.append(img, element('span', 'image-hint', 'Открыть изображение ↗'));
+  imageLink.append(img);
+  if (page.annotation) {
+    const annotation = element('img', 'case-annotation');
+    Object.assign(annotation, { src: page.annotation.src, alt: '', width: 78.6321, height: 106.112 });
+    annotation.style.left = `${page.annotation.left}%`;
+    annotation.style.top = `${page.annotation.top}%`;
+    annotation.style.width = `${page.annotation.width}%`;
+    annotation.style.height = `${page.annotation.height}%`;
+    imageLink.append(annotation);
+  }
+  imageLink.append(element('span', 'image-hint', 'Открыть изображение ↗'));
   gallery.append(imageLink);
   chapter.append(gallery);
   article.append(chapter);
@@ -115,17 +129,22 @@ function renderCase(id, pageIndex = 0) {
   finish.addEventListener('click', closeCase);
   pagination.append(finish);
   article.append(pagination);
-  shell.append(article);
+  scroll.append(article);
+  shell.append(scroll);
   dialog.replaceChildren(shell);
   if (!dialog.open) dialog.showModal();
   document.body.classList.add('case-open');
-  dialog.scrollTop = 0;
+  scroll.scrollTop = 0;
   document.title = `${project.title} — Яна Дергунова`;
   title.focus({ preventScroll: true });
+  titleObserver = new IntersectionObserver(([entry]) => {
+    top.classList.toggle('has-scrolled-title', !entry.isIntersecting && entry.boundingClientRect.bottom <= entry.rootBounds.top);
+  }, { root: scroll, threshold: 0 });
+  titleObserver.observe(title);
   if (pageIndex > 0) {
     requestAnimationFrame(() => {
       const target = dialog.querySelector(`#chapter-${pageIndex + 1}`);
-      dialog.scrollTop = target.offsetTop - top.offsetHeight - 24;
+      scroll.scrollTop = target.getBoundingClientRect().top - scroll.getBoundingClientRect().top + scroll.scrollTop - 24;
     });
   }
 }
@@ -154,6 +173,7 @@ function applyRoute() {
   }
   const wasOpen = dialog.open;
   if (wasOpen) {
+    titleObserver?.disconnect();
     dialog.close();
     modalDepth = 0;
     document.body.classList.remove('case-open');

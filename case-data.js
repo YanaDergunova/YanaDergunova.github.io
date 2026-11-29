@@ -6,7 +6,7 @@ const projects = {
     "logoHeight": 66,
     "pages": [
       {
-        "image": "assets/cases/page-3.webp",
+        "image": "assets/cases/full-page-3.webp",
         "sourcePage": 3,
         "blocks": [
           {
@@ -20,12 +20,12 @@ const projects = {
         ],
         "alt": "Рынок Онлайн · Редизайн сервиса доставки товаров с рынков",
         "galleryCaption": "",
-        "readingImage": "assets/cases/reading-page-3.webp",
-        "readingWidth": 960,
-        "readingHeight": 502
+        "readingImage": "assets/cases/detail-page-3.webp",
+        "readingWidth": 3091,
+        "readingHeight": 1698
       },
       {
-        "image": "assets/cases/page-4.webp",
+        "image": "assets/cases/full-page-4.webp",
         "sourcePage": 4,
         "blocks": [
           {
@@ -44,12 +44,12 @@ const projects = {
         "heading": "01. Структура каталога",
         "alt": "Рынок Онлайн · 01. Структура каталога · До. Подкатегории не видны · После. Подкатегории видны сразу в каталоге",
         "galleryCaption": "До. Подкатегории не видны · После. Подкатегории видны сразу в каталоге",
-        "readingImage": "assets/cases/reading-page-4.webp",
-        "readingWidth": 734,
-        "readingHeight": 520
+        "readingImage": "assets/cases/detail-page-4.webp",
+        "readingWidth": 2394,
+        "readingHeight": 1752
       },
       {
-        "image": "assets/cases/page-5.webp",
+        "image": "assets/cases/full-page-5.webp",
         "sourcePage": 5,
         "blocks": [
           {
@@ -68,12 +68,12 @@ const projects = {
         "heading": "02. Карточки товаров",
         "alt": "Рынок Онлайн · 02. Карточки товаров · До · После",
         "galleryCaption": "До и после. Лавка помогает различать похожие предложения.",
-        "readingImage": "assets/cases/reading-page-5.webp",
-        "readingWidth": 781,
-        "readingHeight": 571
+        "readingImage": "assets/cases/detail-page-5.webp",
+        "readingWidth": 2514,
+        "readingHeight": 1903
       },
       {
-        "image": "assets/cases/page-6.webp",
+        "image": "assets/cases/full-page-6.webp",
         "sourcePage": 6,
         "blocks": [
           {
@@ -88,12 +88,12 @@ const projects = {
         "heading": "03. Доставка и получение заказа",
         "alt": "Рынок Онлайн · 03. Доставка и получение заказа",
         "galleryCaption": "",
-        "readingImage": "assets/cases/reading-page-6.webp",
-        "readingWidth": 656,
-        "readingHeight": 426
+        "readingImage": "assets/cases/detail-page-6.webp",
+        "readingWidth": 2160,
+        "readingHeight": 1470
       },
       {
-        "image": "assets/cases/page-7.webp",
+        "image": "assets/cases/full-page-7.webp",
         "sourcePage": 7,
         "blocks": [
           {
@@ -113,12 +113,12 @@ const projects = {
         ],
         "alt": "Рынок Онлайн · 04. Онбординг",
         "galleryCaption": "",
-        "readingImage": "assets/cases/reading-page-7.webp",
-        "readingWidth": 904,
-        "readingHeight": 642
+        "readingImage": "assets/cases/detail-page-7.webp",
+        "readingWidth": 2904,
+        "readingHeight": 2118
       },
       {
-        "image": "assets/cases/page-8.webp",
+        "image": "assets/cases/full-page-8.webp",
         "sourcePage": 8,
         "blocks": [
           {
@@ -129,9 +129,9 @@ const projects = {
         "heading": "05. UI-кит",
         "alt": "Рынок Онлайн · 05. UI-кит",
         "galleryCaption": "",
-        "readingImage": "assets/cases/reading-page-8.webp",
-        "readingWidth": 914,
-        "readingHeight": 1029
+        "readingImage": "assets/cases/detail-page-8.webp",
+        "readingWidth": 3028,
+        "readingHeight": 3315
       }
     ],
     "title": "Рынок Онлайн",
@@ -145,7 +145,7 @@ const projects = {
     "logoHeight": 28,
     "pages": [
       {
-        "image": "assets/cases/page-9.webp",
+        "image": "assets/cases/full-page-9.webp",
         "sourcePage": 9,
         "blocks": [
           {
@@ -160,12 +160,12 @@ const projects = {
         "note": "Проект под NDA. Рабочие макеты не показаны. Для контекста использованы публичные скриншоты приложения. Они могут отличаться от интерфейсов, над которыми я работала.",
         "alt": "Магнит · Способы оплаты в приложении и на кассах самообслуживания",
         "galleryCaption": "",
-        "readingImage": "assets/cases/reading-page-9.webp",
-        "readingWidth": 656,
-        "readingHeight": 770
+        "readingImage": "assets/cases/detail-page-9.webp",
+        "readingWidth": 2160,
+        "readingHeight": 2502
       },
       {
-        "image": "assets/cases/page-10.webp",
+        "image": "assets/cases/full-page-10.webp",
         "sourcePage": 10,
         "blocks": [
           {
@@ -184,12 +184,12 @@ const projects = {
         "heading": "01. Представление платёжных инструментов",
         "alt": "Магнит · 01. Представление платёжных инструментов · * Публичный экран приложения. Показывает контекст задачи.",
         "galleryCaption": "* Публичный экран приложения. Показывает контекст задачи.",
-        "readingImage": "assets/cases/reading-page-10.webp",
-        "readingWidth": 648,
-        "readingHeight": 441
+        "readingImage": "assets/cases/detail-page-10.webp",
+        "readingWidth": 2136,
+        "readingHeight": 1512
       },
       {
-        "image": "assets/cases/page-11.webp",
+        "image": "assets/cases/full-page-11.webp",
         "sourcePage": 11,
         "blocks": [
           {
@@ -208,12 +208,12 @@ const projects = {
         "heading": "02. Интеграция с кассами самообслуживания",
         "alt": "Магнит · 02. Интеграция с кассами самообслуживания · * Упрощённая иллюстрация сценария. Рабочие макеты не показаны.",
         "galleryCaption": "* Упрощённая иллюстрация сценария. Рабочие макеты не показаны.",
-        "readingImage": "assets/cases/reading-page-11.webp",
-        "readingWidth": 677,
-        "readingHeight": 545
+        "readingImage": "assets/cases/detail-page-11.webp",
+        "readingWidth": 2240,
+        "readingHeight": 1824
       },
       {
-        "image": "assets/cases/page-12.webp",
+        "image": "assets/cases/full-page-12.webp",
         "sourcePage": 12,
         "blocks": [
           {
@@ -232,9 +232,9 @@ const projects = {
         "heading": "03. Приоритизация СБП в способах оплаты",
         "alt": "Магнит · 03. Приоритизация СБП в способах оплаты · Положение СБП по умолчанию и после выбора другого способа",
         "galleryCaption": "Положение СБП по умолчанию и после выбора другого способа",
-        "readingImage": "assets/cases/reading-page-12.webp",
-        "readingWidth": 648,
-        "readingHeight": 547
+        "readingImage": "assets/cases/detail-page-12.webp",
+        "readingWidth": 2136,
+        "readingHeight": 1833
       }
     ],
     "title": "Магнит",
@@ -248,7 +248,7 @@ const projects = {
     "logoHeight": 34,
     "pages": [
       {
-        "image": "assets/cases/page-13.webp",
+        "image": "assets/cases/full-page-13.webp",
         "sourcePage": 13,
         "blocks": [
           {
@@ -263,12 +263,12 @@ const projects = {
         "note": "Проект под NDA. Рабочие макеты не показаны. Для контекста использованы публичные скриншоты сайта и приложения. Они могут отличаться от интерфейсов, над которыми я работала.",
         "alt": "Мос.ру · Сервис реновации и обновление личного кабинета",
         "galleryCaption": "",
-        "readingImage": "assets/cases/reading-page-13.webp",
-        "readingWidth": 960,
-        "readingHeight": 508
+        "readingImage": "assets/cases/detail-page-13.webp",
+        "readingWidth": 3100,
+        "readingHeight": 1716
       },
       {
-        "image": "assets/cases/page-14.webp",
+        "image": "assets/cases/full-page-14.webp",
         "sourcePage": 14,
         "blocks": [
           {
@@ -287,12 +287,12 @@ const projects = {
         "heading": "01. Сервис реновации",
         "alt": "Мос.ру · 01. Сервис реновации · «Текущий статус» и «Этапы переезда»",
         "galleryCaption": "«Текущий статус» и «Этапы переезда»",
-        "readingImage": "assets/cases/reading-page-14.webp",
-        "readingWidth": 428,
-        "readingHeight": 859
+        "readingImage": "assets/cases/detail-page-14.webp",
+        "readingWidth": 1472,
+        "readingHeight": 2768
       },
       {
-        "image": "assets/cases/page-15.webp",
+        "image": "assets/cases/full-page-15.webp",
         "sourcePage": 15,
         "blocks": [
           {
@@ -311,12 +311,12 @@ const projects = {
         "heading": "02. Параллельные процессы и разные сценарии",
         "alt": "Мос.ру · 02. Параллельные процессы и разные сценарии",
         "galleryCaption": "",
-        "readingImage": "assets/cases/reading-page-15.webp",
-        "readingWidth": 616,
-        "readingHeight": 996
+        "readingImage": "assets/cases/detail-page-15.webp",
+        "readingWidth": 2040,
+        "readingHeight": 3275
       },
       {
-        "image": "assets/cases/page-16.webp",
+        "image": "assets/cases/full-page-16.webp",
         "sourcePage": 16,
         "blocks": [
           {
@@ -336,12 +336,12 @@ const projects = {
         "note": "Для сравнения использованы публичные скриншоты личного кабинета до и после обновления.",
         "alt": "Мос.ру · 03. Обновление личного кабинета · До · После",
         "galleryCaption": "До · После",
-        "readingImage": "assets/cases/reading-page-16.webp",
-        "readingWidth": 826,
-        "readingHeight": 1037
+        "readingImage": "assets/cases/detail-page-16.webp",
+        "readingWidth": 2670,
+        "readingHeight": 3301
       },
       {
-        "image": "assets/cases/page-17.webp",
+        "image": "assets/cases/full-page-17.webp",
         "sourcePage": 17,
         "blocks": [
           {
@@ -360,9 +360,9 @@ const projects = {
         "heading": "04. Подтверждение учётной записи",
         "alt": "Мос.ру · 04. Подтверждение учётной записи",
         "galleryCaption": "",
-        "readingImage": "assets/cases/reading-page-17.webp",
-        "readingWidth": 628,
-        "readingHeight": 484
+        "readingImage": "assets/cases/detail-page-17.webp",
+        "readingWidth": 2076,
+        "readingHeight": 1642
       }
     ],
     "title": "Мос.ру",
@@ -376,7 +376,7 @@ const projects = {
     "logoHeight": 61,
     "pages": [
       {
-        "image": "assets/cases/page-18.webp",
+        "image": "assets/cases/full-page-18.webp",
         "sourcePage": 18,
         "blocks": [
           {
@@ -391,12 +391,12 @@ const projects = {
         "note": "Проект под NDA. Рабочие макеты не показаны. Представлены адаптированные фрагменты интерфейсов.",
         "alt": "Первый ярус · CRM для управления сетью хостелов",
         "galleryCaption": "",
-        "readingImage": "assets/cases/reading-page-18.webp",
-        "readingWidth": 938,
-        "readingHeight": 616
+        "readingImage": "assets/cases/detail-page-18.webp",
+        "readingWidth": 3006,
+        "readingHeight": 2038
       },
       {
-        "image": "assets/cases/page-19.webp",
+        "image": "assets/cases/full-page-19.webp",
         "sourcePage": 19,
         "blocks": [
           {
@@ -416,12 +416,19 @@ const projects = {
         "note": "Адаптированная иллюстрация шахматки: соседние блоки показывают смену гостей в один день.",
         "alt": "Первый ярус · 01. Бронирования: выезд и заезд в один день · Выезд и заезд в один день",
         "galleryCaption": "Выезд и заезд в один день",
-        "readingImage": "assets/cases/reading-page-19.webp",
-        "readingWidth": 644,
-        "readingHeight": 483
+        "readingImage": "assets/cases/detail-page-19.webp",
+        "readingWidth": 2124,
+        "readingHeight": 1640,
+        "annotation": {
+          "src": "assets/figma/78105.svg",
+          "left": 63.856704625706215,
+          "top": 14.644626524390244,
+          "width": 11.106228813559321,
+          "height": 19.410731707317076
+        }
       },
       {
-        "image": "assets/cases/page-20.webp",
+        "image": "assets/cases/full-page-20.webp",
         "sourcePage": 20,
         "blocks": [
           {
@@ -436,12 +443,12 @@ const projects = {
         "heading": "02. Оформление заказа для разных типов клиентов",
         "alt": "Первый ярус · 02. Оформление заказа для разных типов клиентов · Физическое лицо · Юридическое лицо",
         "galleryCaption": "Физическое лицо · Юридическое лицо",
-        "readingImage": "assets/cases/reading-page-20.webp",
-        "readingWidth": 800,
-        "readingHeight": 647
+        "readingImage": "assets/cases/detail-page-20.webp",
+        "readingWidth": 2607,
+        "readingHeight": 2131
       },
       {
-        "image": "assets/cases/page-21.webp",
+        "image": "assets/cases/full-page-21.webp",
         "sourcePage": 21,
         "blocks": [
           {
@@ -456,9 +463,9 @@ const projects = {
         "heading": "03. UI-кит для всей CRM",
         "alt": "Первый ярус · 03. UI-кит для всей CRM · Выбор даты · Состояния поля · Статусы проверки",
         "galleryCaption": "Выбор даты · Состояния поля · Статусы проверки",
-        "readingImage": "assets/cases/reading-page-21.webp",
-        "readingWidth": 796,
-        "readingHeight": 953
+        "readingImage": "assets/cases/detail-page-21.webp",
+        "readingWidth": 2615,
+        "readingHeight": 3084
       }
     ],
     "title": "Первый ярус",
@@ -472,7 +479,7 @@ const projects = {
     "logoHeight": 20,
     "pages": [
       {
-        "image": "assets/cases/page-22.webp",
+        "image": "assets/cases/full-page-22.webp",
         "sourcePage": 22,
         "blocks": [
           {
@@ -487,12 +494,12 @@ const projects = {
         "note": "Часть работы защищена NDA. В кейсе использованы публичные материалы Bittrace. Они могут отличаться от рабочих макетов периода моего участия.",
         "alt": "Bittrace · Участие в дизайне платформы криптовалютной аналитики",
         "galleryCaption": "",
-        "readingImage": "assets/cases/reading-page-22.webp",
-        "readingWidth": 920,
-        "readingHeight": 562
+        "readingImage": "assets/cases/detail-page-22.webp",
+        "readingWidth": 2948,
+        "readingHeight": 1876
       },
       {
-        "image": "assets/cases/page-23.webp",
+        "image": "assets/cases/full-page-23.webp",
         "sourcePage": 23,
         "blocks": [
           {
@@ -507,12 +514,12 @@ const projects = {
         "heading": "01. Оценка риска и баланс кошелька",
         "alt": "Bittrace · 01. Оценка риска и баланс кошелька · Оценка риска и распределение по категориям. Баланс активов кошелька",
         "galleryCaption": "Оценка риска и распределение по категориям. Баланс активов кошелька",
-        "readingImage": "assets/cases/reading-page-23.webp",
-        "readingWidth": 772,
-        "readingHeight": 713
+        "readingImage": "assets/cases/detail-page-23.webp",
+        "readingWidth": 2504,
+        "readingHeight": 2327
       },
       {
-        "image": "assets/cases/page-24.webp",
+        "image": "assets/cases/full-page-24.webp",
         "sourcePage": 24,
         "blocks": [
           {
@@ -527,12 +534,12 @@ const projects = {
         "heading": "02. Мониторинг кошельков и управление API",
         "alt": "Bittrace · 02. Мониторинг кошельков и управление API",
         "galleryCaption": "",
-        "readingImage": "assets/cases/reading-page-24.webp",
-        "readingWidth": 768,
-        "readingHeight": 652
+        "readingImage": "assets/cases/detail-page-24.webp",
+        "readingWidth": 2514,
+        "readingHeight": 2146
       },
       {
-        "image": "assets/cases/page-25.webp",
+        "image": "assets/cases/full-page-25.webp",
         "sourcePage": 25,
         "blocks": [
           {
@@ -547,9 +554,9 @@ const projects = {
         "heading": "03. Участие в создании лендинга Bittrace",
         "alt": "Bittrace · 03. Участие в создании лендинга Bittrace · Join platform",
         "galleryCaption": "Join platform",
-        "readingImage": "assets/cases/reading-page-25.webp",
-        "readingWidth": 840,
-        "readingHeight": 984
+        "readingImage": "assets/cases/detail-page-25.webp",
+        "readingWidth": 2712,
+        "readingHeight": 3144
       }
     ],
     "title": "Bittrace",
