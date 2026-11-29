@@ -3,6 +3,18 @@ const navLinks = [...document.querySelectorAll('.nav-link')];
 const dialog = document.querySelector('.case-dialog');
 const projectOrder = Object.keys(projects);
 let returnCard = null;
+let returnState = null;
+let modalDepth = 0;
+let closeRequested = false;
+
+document.querySelectorAll('[data-case]').forEach(card => {
+  card.href = `#case/${card.dataset.case}`;
+  card.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    returnCard = card;
+    returnState = { hash: location.hash, scroll: window.scrollY, fromCard: true };
+  });
+});
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -35,15 +47,20 @@ function appendCopy(section, text) {
   });
 }
 
-function renderCase(id, pageIndex) {
+function renderCase(id, pageIndex = 0) {
   const project = projects[id];
-  const page = project.pages[pageIndex];
   const index = projectOrder.indexOf(id);
-  returnCard = document.querySelector(`[data-case="${id}"]`);
-  const copy = element('div', 'case-copy');
-  const top = element('div', 'case-top');
-  top.append(routeLink('все кейсы', '#cases', 'left'), element('p', 'case-counter', `${pageIndex + 1} / ${project.pages.length}`));
-  copy.append(top);
+  if (!returnState?.fromCard) returnCard = document.querySelector(`[data-case="${id}"]`);
+  const shell = element('div', 'case-shell');
+  const top = element('div', 'modal-bar');
+  top.append(element('span', 'modal-label', project.title));
+  const close = element('button', 'modal-close', '×');
+  close.type = 'button';
+  close.setAttribute('aria-label', 'Закрыть кейс');
+  close.addEventListener('click', closeCase);
+  top.append(close);
+  shell.append(top);
+  const article = element('article', 'case-article');
   const header = element('header', 'case-header');
   const logo = element('img', 'case-logo');
   Object.assign(logo, { src: `assets/figma/${project.logo}`, alt: '', width: project.logoWidth, height: project.logoHeight });
@@ -51,21 +68,22 @@ function renderCase(id, pageIndex) {
   title.id = 'dialog-title';
   title.tabIndex = -1;
   header.append(logo, title);
-  if (pageIndex === 0) {
-    header.append(element('p', 'case-subtitle', project.subtitle));
-    const meta = element('p', 'case-tag');
-    const dot = element('i');
-    dot.setAttribute('aria-hidden', 'true');
-    meta.append(element('span', '', project.type), dot, element('span', '', project.year));
-    header.append(meta);
-  }
-  copy.append(header);
+  header.append(element('p', 'case-subtitle', project.subtitle));
+  const meta = element('p', 'case-tag');
+  const dot = element('i');
+  dot.setAttribute('aria-hidden', 'true');
+  meta.append(element('span', '', project.type), dot, element('span', '', project.year));
+  header.append(meta);
+  article.append(header);
+  project.pages.forEach((page, chapterIndex) => {
+  const chapter = element('section', 'case-chapter');
+  chapter.id = `chapter-${chapterIndex + 1}`;
   const body = element('div', 'case-body');
   if (page.heading) body.append(element('h3', 'case-subheading', page.heading));
   const blocks = element('div', 'case-blocks');
   page.blocks.forEach((block) => {
     const section = element('section', 'case-block');
-    if (block.title) section.append(element('h3', '', block.title));
+    if (block.title) section.append(element(page.heading ? 'h4' : 'h3', '', block.title));
     appendCopy(section, block.text);
     blocks.append(section);
   });
@@ -76,62 +94,96 @@ function renderCase(id, pageIndex) {
     body.append(highlight);
   }
   if (page.note) body.append(element('p', 'case-note', page.note));
-  copy.append(body);
-  const pagination = element('nav', 'case-pagination');
-  pagination.setAttribute('aria-label', 'Навигация по кейсам');
-  if (pageIndex > 0) pagination.append(routeLink('назад', `#case/${id}/${pageIndex}`, 'left'));
-  else if (index > 0) pagination.append(routeLink('предыдущий кейс', `#case/${projectOrder[index - 1]}/1`, 'left'));
-  if (pageIndex < project.pages.length - 1) pagination.append(routeLink('вперёд', `#case/${id}/${pageIndex + 2}`, 'right'));
-  else if (index < projectOrder.length - 1) pagination.append(routeLink('следующий кейс', `#case/${projectOrder[index + 1]}/1`, 'right'));
-  else pagination.append(routeLink('все кейсы', '#cases', 'right'));
-  copy.append(pagination);
+  chapter.append(body);
   const gallery = element('div', 'case-gallery');
   const imageLink = element('a', 'case-media-link');
   Object.assign(imageLink, { href: page.image, target: '_blank', rel: 'noreferrer' });
   imageLink.setAttribute('aria-label', 'Открыть изображение в полном размере в новой вкладке');
   const img = element('img', 'project-screen');
-  Object.assign(img, { src: page.image, alt: page.alt, width: 960, height: 1080 });
+  Object.assign(img, { src: page.readingImage || page.image, alt: page.alt, width: page.readingWidth || 960, height: page.readingHeight || 1080, loading: chapterIndex > 0 ? 'lazy' : 'eager', decoding: 'async' });
   imageLink.append(img, element('span', 'image-hint', 'Открыть изображение ↗'));
   gallery.append(imageLink);
-  const layout = element('div', 'case-layout');
-  layout.append(copy, gallery);
-  dialog.replaceChildren(layout);
+  chapter.append(gallery);
+  article.append(chapter);
+  });
+  const pagination = element('nav', 'case-pagination');
+  pagination.setAttribute('aria-label', 'Другие кейсы');
+  if (index > 0) pagination.append(routeLink('предыдущий кейс', `#case/${projectOrder[index - 1]}`, 'left'));
+  if (index < projectOrder.length - 1) pagination.append(routeLink('следующий кейс', `#case/${projectOrder[index + 1]}`, 'right'));
+  const finish = element('button', 'case-link modal-finish', 'Закрыть кейс');
+  finish.type = 'button';
+  finish.addEventListener('click', closeCase);
+  pagination.append(finish);
+  article.append(pagination);
+  shell.append(article);
+  dialog.replaceChildren(shell);
   if (!dialog.open) dialog.showModal();
   document.body.classList.add('case-open');
   dialog.scrollTop = 0;
-  document.title = `${project.title}${page.heading ? ' · ' + page.heading : ''} — Яна Дергунова`;
+  document.title = `${project.title} — Яна Дергунова`;
   title.focus({ preventScroll: true });
-  const next = project.pages[pageIndex + 1];
-  if (next) {
-    const preload = new Image();
-    preload.src = next.image;
+  if (pageIndex > 0) {
+    requestAnimationFrame(() => {
+      const target = dialog.querySelector(`#chapter-${pageIndex + 1}`);
+      dialog.scrollTop = target.offsetTop - top.offsetHeight - 24;
+    });
+  }
+}
+
+function closeCase() {
+  if (closeRequested) return;
+  closeRequested = true;
+  if (returnState?.fromCard && modalDepth > 0) history.go(-modalDepth);
+  else {
+    history.replaceState(null, '', '#cases');
+    applyRoute();
   }
 }
 
 function applyRoute() {
-  const match = location.hash.match(/^#case\/([a-z]+)\/(\d+)$/);
+  closeRequested = false;
+  const match = location.hash.match(/^#case\/([a-z]+)(?:\/(\d+))?$/);
   const project = match && projects[match[1]];
-  const pageIndex = match ? Number(match[2]) - 1 : -1;
+  const pageIndex = match ? Number(match[2] || 1) - 1 : -1;
   if (project && project.pages[pageIndex]) {
+    const savedDepth = history.state?.portfolioModalDepth;
+    modalDepth = Number.isInteger(savedDepth) ? savedDepth : (returnState?.fromCard ? (dialog.open ? modalDepth + 1 : 1) : 0);
+    history.replaceState({ ...history.state, portfolioModalDepth: modalDepth }, '', location.href);
     renderCase(match[1], pageIndex);
     return;
   }
   const wasOpen = dialog.open;
   if (wasOpen) {
     dialog.close();
+    modalDepth = 0;
     document.body.classList.remove('case-open');
   }
   document.title = 'Яна Дергунова — продуктовый дизайнер';
   if (location.hash.startsWith('#case/')) history.replaceState(null, '', '#cases');
   const target = document.getElementById(location.hash.slice(1));
-  if (target && sections.includes(target)) target.scrollIntoView({ behavior: 'instant' });
-  if (wasOpen) returnCard?.focus({ preventScroll: true });
+  if (wasOpen && returnState) {
+    window.scrollTo({ top: returnState.scroll, behavior: 'instant' });
+    returnCard?.focus({ preventScroll: true });
+  } else {
+    if (target && sections.includes(target)) target.scrollIntoView({ behavior: 'instant' });
+    if (wasOpen) returnCard?.focus({ preventScroll: true });
+  }
   updateNavigation();
 }
 
 dialog.addEventListener('cancel', (event) => {
   event.preventDefault();
-  location.hash = 'cases';
+  closeCase();
+});
+let pointerStartedOutside = false;
+const isOutside = event => {
+  const rect = dialog.getBoundingClientRect();
+  return event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+};
+dialog.addEventListener('pointerdown', event => { pointerStartedOutside = event.target === dialog && isOutside(event); });
+dialog.addEventListener('pointerup', event => {
+  if (pointerStartedOutside && event.target === dialog && isOutside(event)) closeCase();
+  pointerStartedOutside = false;
 });
 window.addEventListener('hashchange', applyRoute);
 
