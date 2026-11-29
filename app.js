@@ -25,7 +25,7 @@ function appendCopy(section, text) {
   // Figma supplies list breaks as line separator characters; preserve the list.
   const parts = text.split(/\n\n/);
   parts.forEach((part) => {
-    const items = part.split(/\s[—]\s(?=[А-ЯЁ])/u);
+    const items = /[.:]\s+—\s/.test(part) ? part.split(/\s[—]\s(?=[А-ЯЁ])/u) : [part];
     if (items.length > 1) {
       if (items[0].trim()) section.append(element('p', '', items.shift().trim()));
       const list = element('ul');
