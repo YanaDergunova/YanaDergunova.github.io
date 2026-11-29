@@ -230,10 +230,9 @@ body.case-open { overflow: hidden; }
 .case-note { margin: 24px 0 0; color: #656362; font-size: 13px; line-height: 1.55; }
 .case-highlight { display: flex; flex-direction: column; gap: 5px; margin-top: 28px; font-size: 20px; line-height: 1.5; }
 .case-highlight span { font-size: 14px; }
-.case-gallery { position: static; display: block; width: 100%; height: auto; margin: 0; padding: 0; border-radius: 18px; overflow: hidden; background: var(--sidebar); }
+.case-gallery { position: static; display: block; width: 100%; max-width: 960px; height: auto; margin: 0 auto; padding: 0; border-radius: 18px; overflow: hidden; background: var(--sidebar); }
 .case-media-link { position: relative; display: block; width: 100%; margin-inline: auto; }
 .project-screen { display: block; width: 100%; max-width: 100%; height: auto; max-height: none; object-fit: contain; }
-.case-annotation { position: absolute; display: block; max-width: none; pointer-events: none; }
 .case-header h2, .case-subheading, .case-block { overflow-wrap: anywhere; }
 .image-hint { position: absolute; right: 16px; bottom: 16px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 24px; background: #fffffff5; font-size: 13px; line-height: 1.4; opacity: 0; transition: opacity .15s ease; }
 .case-media-link:hover .image-hint, .case-media-link:focus-visible .image-hint { opacity: 1; }

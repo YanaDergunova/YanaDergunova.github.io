@@ -100,21 +100,11 @@ function renderCase(id, pageIndex = 0) {
   chapter.append(body);
   const gallery = element('div', 'case-gallery');
   const imageLink = element('a', 'case-media-link');
-  if (page.readingWidth) imageLink.style.maxWidth = `${page.readingWidth / 2}px`;
   Object.assign(imageLink, { href: page.image, target: '_blank', rel: 'noreferrer' });
   imageLink.setAttribute('aria-label', 'Открыть изображение в полном размере в новой вкладке');
   const img = element('img', 'project-screen');
   Object.assign(img, { src: page.readingImage || page.image, alt: page.alt, width: page.readingWidth || 960, height: page.readingHeight || 1080, loading: chapterIndex > 0 ? 'lazy' : 'eager', decoding: 'async' });
   imageLink.append(img);
-  if (page.annotation) {
-    const annotation = element('img', 'case-annotation');
-    Object.assign(annotation, { src: page.annotation.src, alt: '', width: 78.6321, height: 106.112 });
-    annotation.style.left = `${page.annotation.left}%`;
-    annotation.style.top = `${page.annotation.top}%`;
-    annotation.style.width = `${page.annotation.width}%`;
-    annotation.style.height = `${page.annotation.height}%`;
-    imageLink.append(annotation);
-  }
   imageLink.append(element('span', 'image-hint', 'Открыть изображение ↗'));
   gallery.append(imageLink);
   chapter.append(gallery);
