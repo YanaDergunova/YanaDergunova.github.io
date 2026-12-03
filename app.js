@@ -1,12 +1,16 @@
 const sections = [...document.querySelectorAll('[data-section-panel]')];
 const navLinks = [...document.querySelectorAll('.nav-link')];
 const dialog = document.querySelector('.case-dialog');
-const projectOrder = Object.keys(projects);
 let returnCard = null;
 let returnState = null;
 let modalDepth = 0;
 let closeRequested = false;
 let titleObserver = null;
+let artworkObserver = null;
+
+function projectSection(id) {
+  return projects[id]?.group || 'cases';
+}
 
 document.querySelectorAll('[data-case]').forEach(card => {
   card.href = `#case/${card.dataset.case}`;
@@ -51,6 +55,7 @@ function appendCopy(section, text) {
 function renderCase(id, pageIndex = 0) {
   titleObserver?.disconnect();
   const project = projects[id];
+  const projectOrder = Object.keys(projects).filter(key => projectSection(key) === projectSection(id));
   const index = projectOrder.indexOf(id);
   if (!returnState?.fromCard) returnCard = document.querySelector(`[data-case="${id}"]`);
   const shell = element('div', 'case-shell');
@@ -65,17 +70,27 @@ function renderCase(id, pageIndex = 0) {
   const article = element('article', 'case-article');
   const scroll = element('div', 'modal-scroll');
   const header = element('header', 'case-header');
-  const logo = element('img', 'case-logo');
-  Object.assign(logo, { src: `assets/figma/${project.logo}`, alt: '', width: project.logoWidth, height: project.logoHeight });
+  if (project.logo) {
+    const logo = element('img', 'case-logo');
+    Object.assign(logo, { src: `assets/figma/${project.logo}`, alt: '', width: project.logoWidth, height: project.logoHeight });
+    if (project.group) {
+      const frame = element('div', 'project-logo-frame' + (id === 'taptop' ? ' taptop-logo-frame' : ''));
+      frame.style.width = project.logoWidth + 'px';
+      frame.style.height = project.logoHeight + 'px';
+      frame.append(logo);
+      header.append(frame);
+    } else header.append(logo);
+  }
   const title = element('h2', '', project.title);
   title.id = 'dialog-title';
   title.tabIndex = -1;
-  header.append(logo, title);
+  header.append(title);
   header.append(element('p', 'case-subtitle', project.subtitle));
   const meta = element('p', 'case-tag');
   const dot = element('i');
   dot.setAttribute('aria-hidden', 'true');
-  meta.append(element('span', '', project.type), dot, element('span', '', project.year));
+  meta.append(element('span', '', project.type));
+  if (project.year) meta.append(dot, element('span', '', project.year));
   header.append(meta);
   article.append(header);
   project.pages.forEach((page, chapterIndex) => {
@@ -91,6 +106,16 @@ function renderCase(id, pageIndex = 0) {
     blocks.append(section);
   });
   body.append(blocks);
+  for (const link of page.links || []) {
+    const anchor = element('a', 'project-external-link', link.label);
+    Object.assign(anchor, { href: link.href, target: '_blank', rel: 'noreferrer' });
+    body.append(anchor);
+  }
+  if (page.extraImage) {
+    const illustration = element('img', 'project-extra-image');
+    Object.assign(illustration, { src: page.extraImage, alt: project.title + ' — айдентика', loading: 'lazy' });
+    body.append(illustration);
+  }
   if (page.highlight) {
     const highlight = element('div', 'case-highlight');
     page.highlight.forEach((line, i) => highlight.append(element(i < 2 ? 'strong' : 'span', '', line)));
@@ -99,6 +124,12 @@ function renderCase(id, pageIndex = 0) {
   if (page.note) body.append(element('p', 'case-note', page.note));
   chapter.append(body);
   const gallery = element('div', 'case-gallery');
+  if (page.galleryHtml) {
+    // Trusted, local artwork compiled from the supplied Figma design contexts.
+    gallery.innerHTML = page.galleryHtml;
+    gallery.setAttribute('role', 'group');
+    gallery.setAttribute('aria-label', page.alt);
+  } else {
   const imageLink = element('a', 'case-media-link');
   Object.assign(imageLink, { href: page.image, target: '_blank', rel: 'noreferrer' });
   imageLink.setAttribute('aria-label', 'Открыть изображение в полном размере в новой вкладке');
@@ -107,6 +138,7 @@ function renderCase(id, pageIndex = 0) {
   imageLink.append(img);
   imageLink.append(element('span', 'image-hint', 'Открыть изображение ↗'));
   gallery.append(imageLink);
+  }
   chapter.append(gallery);
   article.append(chapter);
   });
@@ -122,6 +154,13 @@ function renderCase(id, pageIndex = 0) {
   scroll.append(article);
   shell.append(scroll);
   dialog.replaceChildren(shell);
+  artworkObserver?.disconnect();
+  artworkObserver = new ResizeObserver(entries => {
+    for (const { target, contentRect } of entries) {
+      target.style.setProperty('--art-scale', contentRect.width / Number(target.dataset.designWidth));
+    }
+  });
+  dialog.querySelectorAll('.design-panel').forEach(panel => artworkObserver.observe(panel));
   if (!dialog.open) dialog.showModal();
   document.body.classList.add('case-open');
   scroll.scrollTop = 0;
@@ -144,7 +183,8 @@ function closeCase() {
   closeRequested = true;
   if (returnState?.fromCard && modalDepth > 0) history.go(-modalDepth);
   else {
-    history.replaceState(null, '', '#cases');
+    const id = location.hash.split('/')[1];
+    history.replaceState(null, '', `#${projectSection(id)}`);
     applyRoute();
   }
 }
@@ -164,11 +204,14 @@ function applyRoute() {
   const wasOpen = dialog.open;
   if (wasOpen) {
     titleObserver?.disconnect();
+    artworkObserver?.disconnect();
     dialog.close();
     modalDepth = 0;
     document.body.classList.remove('case-open');
   }
   document.title = 'Яна Дергунова — продуктовый дизайнер';
+  if (location.hash === '#process') history.replaceState(null, '', '#more');
+  if (location.hash === '#skills') history.replaceState(null, '', '#contacts');
   if (location.hash.startsWith('#case/')) history.replaceState(null, '', '#cases');
   const target = document.getElementById(location.hash.slice(1));
   if (wasOpen && returnState) {
