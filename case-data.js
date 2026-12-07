@@ -182,7 +182,7 @@ const projects = {
     "year": "2026"
   },
   "magnit": {
-    "logo": "54abc.png",
+    "logoParts": ["magnit-logo-mark.svg", "magnit-logo-word.svg"],
     "logoWidth": 150,
     "logoHeight": 28,
     "pages": [
@@ -723,6 +723,12 @@ const projects = {
     "logo": "9df41.png",
     "logoWidth": 52,
     "logoHeight": 39,
+    "footerLinks": [
+      {
+        "label": "Открыть сайт →",
+        "href": "https://9000mhz.ru/"
+      }
+    ],
     "pages": [
       {
         "sourcePage": 27,
@@ -730,12 +736,6 @@ const projects = {
           {
             "title": "",
             "text": "Пет-проект, который мы запустили вдвоём с разработчиком. Я отвечала за айдентику и дизайн интерфейсов: от логотипа и UI-кита до макетов магазина и конфигуратора."
-          }
-        ],
-        "links": [
-          {
-            "label": "Открыть сайт →",
-            "href": "https://9000mhz.ru/"
           }
         ],
         "galleryHtml": "<div class=\"design-panel\" data-design-width=\"960\" style=\"aspect-ratio:960/1080\"><div class=\"design-panel-inner\" style=\"width:960px;height:1080px\"><div style=\"align-content:stretch;display:flex;flex:1 0 0;gap:30px;height:100%;align-items:center;justify-content:center;min-width:1px;overflow:clip;padding-left:100px;padding-right:100px;padding-top:120px;padding-bottom:120px;position:relative;flex:none;width:960px;height:1080px\"><div style=\"border-width:6px;border-color:#454545;border-style:solid;height:407px;position:relative;border-radius:25px;flex-shrink:0;width:668px\"><div style=\"position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:25px\"><img alt=\"\" src=\"assets/figma/d1da8.png\" style=\"position:absolute;height:178.9%;left:0.12%;max-width:none;top:-0.03%;width:100.07%\" loading=\"lazy\" decoding=\"async\"></div></div><div style=\"border-width:6px;border-color:#454545;border-style:solid;align-content:stretch;display:flex;gap:5px;height:407px;align-items:flex-end;justify-content:center;overflow:clip;position:relative;border-radius:25px;flex-shrink:0;width:190px\"><div style=\"height:427px;position:relative;flex-shrink:0;width:189px\"><div style=\"position:absolute;inset:0;overflow:hidden;pointer-events:none\"><img alt=\"\" src=\"assets/figma/eab7f.png\" style=\"position:absolute;height:100.04%;left:0;max-width:none;top:-0.26%;width:101.59%\" loading=\"lazy\" decoding=\"async\"></div></div><div style=\"position:absolute;height:20px;left:-2px;top:0.5px;width:194px\"><div style=\"position:absolute;inset:0;overflow:hidden;pointer-events:none\"><img alt=\"\" src=\"assets/figma/ae212.png\" style=\"position:absolute;height:4506.29%;left:0.07%;max-width:none;top:-16.92%;width:99.86%\" loading=\"lazy\" decoding=\"async\"></div></div></div></div></div></div>",
@@ -832,6 +832,12 @@ const projects = {
     "logo": "47674.png",
     "logoWidth": 213,
     "logoHeight": 29,
+    "footerLinks": [
+      {
+        "label": "Посмотреть полный кейс на Behance →",
+        "href": "https://www.behance.net/gallery/256456305/ALTER-LAB-AI-visual-exploration-tool"
+      }
+    ],
     "pages": [
       {
         "sourcePage": 35,
@@ -872,12 +878,6 @@ const projects = {
           {
             "title": "От идеи к системе",
             "text": "Я разработала основные экраны и ключевые состояния сценария, собрала UI Kit и подготовила презентацию решения. В этом проекте я работала со всем опытом целиком: от последовательности действий до визуальных деталей, которые поддерживают характер продукта."
-          }
-        ],
-        "links": [
-          {
-            "label": "Посмотреть полный кейс на Behance →",
-            "href": "https://www.behance.net/gallery/256456305/ALTER-LAB-AI-visual-exploration-tool"
           }
         ],
         "galleryHtml": "<div class=\"design-panel\" data-design-width=\"960\" style=\"aspect-ratio:960/1080\"><div class=\"design-panel-inner\" style=\"width:960px;height:1080px\"><div style=\"align-content:stretch;display:flex;flex:1 0 0;height:100%;align-items:center;justify-content:center;min-width:1px;overflow:clip;padding-left:100px;padding-right:100px;padding-top:120px;padding-bottom:120px;position:relative;flex:none;width:960px;height:1080px\"><div style=\"height:842px;position:relative;flex-shrink:0;width:576px\"><img alt=\"\" src=\"assets/figma/86597.png\" style=\"position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%\" loading=\"lazy\" decoding=\"async\"></div></div></div></div>",
@@ -935,3 +935,45 @@ const projects = {
     "year": ""
   }
 };
+
+function splitPanelColumns(markup) {
+  const innerStart = markup.indexOf('<div class="design-panel-inner"');
+  const innerOpenEnd = markup.indexOf('>', innerStart) + 1;
+  if (innerStart < 0 || innerOpenEnd <= innerStart) throw new Error('9000 MHz page 31 has no design panel');
+
+  const columns = [];
+  const tags = /<\/?div\b[^>]*>/g;
+  tags.lastIndex = innerOpenEnd;
+  let depth = 0;
+  let start = -1;
+  let match;
+  while ((match = tags.exec(markup))) {
+    if (match[0].startsWith('</')) {
+      depth--;
+      if (depth === 0 && start >= 0) {
+        columns.push(markup.slice(start, tags.lastIndex));
+        start = -1;
+      }
+    } else {
+      if (depth === 0) start = match.index;
+      depth++;
+    }
+  }
+  if (columns.length !== 2) throw new Error(`Expected two 9000 MHz page 31 columns, found ${columns.length}`);
+  return columns;
+}
+
+const mhzProject = projects.mhz;
+const page31Index = mhzProject.pages.findIndex(page => page.sourcePage === 31);
+if (page31Index >= 0) {
+  const page31 = mhzProject.pages[page31Index];
+  const columns = splitPanelColumns(page31.galleryHtml);
+  const makePanel = column => `<div class="design-panel" data-design-width="960" style="aspect-ratio:960/1080"><div class="design-panel-inner" style="width:960px;height:1080px">${column}</div></div>`;
+  page31.galleryHtml = makePanel(columns[0]);
+  page31.alt = '9000 MHz — Каталог · Профиль';
+  mhzProject.pages.splice(page31Index + 1, 0, {
+    ...page31,
+    galleryHtml: makePanel(columns[1]),
+    alt: '9000 MHz — Товары · Админ панель'
+  });
+}
