@@ -535,8 +535,8 @@ window.addEventListener('hashchange', applyRoute);
 
 function updateNavigation() {
   const readingLine = innerWidth <= 900 ? 180 : Math.min(innerHeight * .35, 240);
-  const current = sections.filter((section) => section.getBoundingClientRect().top <= readingLine).at(-1) || sections[0];
-  navLinks.forEach((link) => {
+  const current = sections.filter(section => section.getBoundingClientRect().top <= readingLine).at(-1) || sections[0];
+  navLinks.forEach(link => {
     const active = link.dataset.section === current.id;
     link.classList.toggle('is-active', active);
     if (active) link.setAttribute('aria-current', 'location');
@@ -549,8 +549,10 @@ window.addEventListener('scroll', () => {
   scrollQueued = true;
   requestAnimationFrame(() => { updateNavigation(); scrollQueued = false; });
 }, { passive: true });
+window.addEventListener('resize', updateNavigation);
+applyRoute();
+
 window.addEventListener('resize', () => {
-  updateNavigation();
   requestAnimationFrame(() => preventWidowedRussianWords(document.body));
 });
 applyRoute();
